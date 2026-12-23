@@ -1,3 +1,3 @@
 # Skippy, versione web
 
-File compilati dal commit `080c42a`. Non modificare a mano.
+File compilati dal commit `3bf045c`. Non modificare a mano.
