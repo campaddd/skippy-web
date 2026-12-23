@@ -19,6 +19,18 @@
         /* Dietro alle barre del browser, se la pagina non ci arriva. */
         background: #e2672b;
       }
+      /* Safari 26 mostra la pagina dietro all'ora solo se è scorsa: vedi app/src/sporgenza.web.ts. Il dito però non deve spostarla. */
+      html.scorsa body {
+        overflow: visible;
+      }
+      html.scorsa,
+      html.scorsa body {
+        touch-action: pinch-zoom;
+        overscroll-behavior: none;
+      }
+      html.scorsa #root * {
+        overscroll-behavior: contain;
+      }
       /* These styles make the root element full-height */
       #root {
         display: flex;
@@ -34,6 +46,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/skippy-web/_expo/static/js/web/index-303d9741b3f67f90408216f8c5f31dea.js" defer></script>
+  <script src="/skippy-web/_expo/static/js/web/index-ab64465b7276f1ec48c900d58c9e6a07.js" defer></script>
 </body>
 </html>
