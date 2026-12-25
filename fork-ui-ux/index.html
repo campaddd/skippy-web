@@ -1,107 +1,19 @@
 <!doctype html>
 <html lang="it">
   <head>
-    <meta name="robots" content="noindex" />
     <meta charset="utf-8" />
-    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
-    <title>Skippy fork-ui-ux</title>
-    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
-    <style id="expo-reset">
-      /* These styles make the body full-height */
-      html,
-      body {
-        height: 100%;
-      }
-      /* These styles disable body scrolling if you are using <ScrollView> */
-      body {
-        overflow: hidden;
-        /* L'elastico lo fa Skippy: tirando giù, il browser non deve ricaricare la pagina a metà partita. */
-        overscroll-behavior: none;
-        /* Dietro alle barre del browser, se la pagina non ci arriva. */
-        background: #e2672b;
-      }
-      /* Safari 26 mostra la pagina dietro all'ora solo se è scorsa: vedi app/src/sporgenza.web.ts. Il dito però non deve spostarla. */
-      html.scorsa body {
-        overflow: visible;
-      }
-      html.scorsa,
-      html.scorsa body {
-        touch-action: pinch-zoom;
-        overscroll-behavior: none;
-      }
-      /* These styles make the root element full-height */
-      #root {
-        display: flex;
-        height: 100%;
-        flex: 1;
-      }
-      /* Quello che si vede mentre il programma arriva. Lo toglie app/src/avvio.web.ts. */
-      #avvio {
-        position: fixed;
-        inset: 0;
-        overflow: hidden;
-        background: #e2672b;
-        color: #14110f;
-        font: 800 18px/1.4 system-ui, sans-serif;
-        text-align: center;
-      }
-      #avvio svg {
-        position: absolute;
-        left: 50%;
-        top: 0;
-        width: 1240px;
-        height: 400px;
-        margin-left: -620px;
-      }
-      @media (max-width: 370px) {
-        #avvio svg {
-          transform: scale(0.84);
-          transform-origin: top;
-        }
-      }
-      #avvio p {
-        position: absolute;
-        left: 24px;
-        right: 24px;
-        top: 420px;
-        margin: 0;
-        opacity: 0;
-        animation: compare 0.2s forwards;
-      }
-      @keyframes compare {
-        to {
-          opacity: 1;
-        }
-      }
-      @keyframes sparisce {
-        to {
-          opacity: 0;
-        }
-      }
-      #avvio .lenta {
-        animation: compare 0.2s 2.5s forwards, sparisce 0.1s 12s forwards;
-      }
-      #avvio .ferma {
-        animation-delay: 12.1s;
-      }
-    </style>
-  <meta name="theme-color" content="#E2672B">
-<link rel="icon" href="/skippy-web/fork-ui-ux/favicon.ico"/></head>
-
-  <body>
-    <noscript>Per giocare a Skippy serve JavaScript: riattivalo nelle impostazioni del browser.</noscript>
-    <!-- The root element for your Expo app. -->
-    <div id="root"></div>
-    <div id="avvio" role="status" aria-label="Skippy si sta aprendo">
-      <!-- La scritta è in Bowlby One, già trasformata in tracciato: il carattere non è ancora arrivato. -->
-      <svg viewBox="-620 0 1240 400" aria-hidden="true">
-        <path transform="translate(0 250)" d="M-630 -270 V0 L-569 0 Q-560 0 -560 9 V30 A17 17 0 0 0 -526 30 V9 Q-526 0 -517 0 L-479 0 Q-470 0 -470 9 V12 A13 13 0 0 0 -444 12 V9 Q-444 0 -435 0 L-389 0 Q-380 0 -380 9 V46 A20 20 0 0 0 -340 46 V9 Q-340 0 -331 0 L-309 0 Q-300 0 -300 9 V10 A12 12 0 0 0 -276 10 V9 Q-276 0 -267 0 L-214 0 Q-205 0 -205 9 V34 A15 15 0 0 0 -175 34 V9 Q-175 0 -166 0 L-137 0 Q-128 0 -128 9 V14 A12 12 0 0 0 -104 14 V9 Q-104 0 -95 0 L-49 0 Q-40 0 -40 9 V58 A21 21 0 0 0 2 58 V9 Q2 0 11 0 L39 0 Q48 0 48 9 V16 A12 12 0 0 0 72 16 V9 Q72 0 81 0 L103 0 Q112 0 112 9 V40 A15 15 0 0 0 142 40 V9 Q142 0 151 0 L187 0 Q196 0 196 9 V12 A12 12 0 0 0 220 12 V9 Q220 0 229 0 L253 0 Q262 0 262 9 V50 A19 19 0 0 0 300 50 V9 Q300 0 309 0 L351 0 Q360 0 360 9 V16 A13 13 0 0 0 386 16 V9 Q386 0 395 0 L431 0 Q440 0 440 9 V38 A17 17 0 0 0 474 38 V9 Q474 0 483 0 L521 0 Q530 0 530 9 V14 A13 13 0 0 0 556 14 V9 Q556 0 565 0 L620 0 V-270 Z" fill="#F2B632" stroke="#14110F" stroke-width="6" stroke-linejoin="round" />
-        <path transform="translate(-172 196)" d="M2.5 -16.9 24.2 -17.3Q25.1 -17.3 25.6 -15.9Q26.2 -14.5 26.7 -13.7Q28 -11.7 30.9 -11.7Q33.8 -11.7 35.6 -13.1Q37.4 -14.5 37.4 -16.7Q37.4 -18.8 36.3 -19.6Q35.2 -20.4 33.9 -21.2Q32.6 -21.9 30 -22.4Q27.5 -22.8 27.2 -22.8H27.3L25 -23.5Q22.7 -23.9 21.2 -24.4Q11.4 -27 7 -31Q2.7 -34.9 2.7 -41.7Q2.7 -46.6 4.5 -50.4Q6.3 -54.3 9.2 -56.8Q17.6 -63.9 32.4 -63.9Q44.2 -63.9 50.9 -59.6H50.9Q55.2 -56.5 56.8 -53.5Q58.4 -50.5 58.8 -46.1L57.7 -45Q46.9 -44.6 38.6 -44.6Q36.1 -44.6 35.6 -46.1Q35.4 -46.7 35.2 -47.3Q34.6 -48.8 31.5 -48.8H31.3Q28.9 -48.8 27.2 -47.6Q25.4 -46.5 25.4 -45.4Q25.4 -44.4 25.9 -43.7Q26.3 -43 26.9 -42.6Q27.4 -42.2 28.5 -41.7Q29.6 -41.3 30.2 -41.2Q30.7 -41 31.9 -40.7L33.3 -40.3Q34.2 -40.1 38.4 -39.1Q42.5 -38.1 45.3 -37.2V-37.2Q54.1 -34.3 57.2 -29.9Q60.4 -25.5 60.4 -19.6Q60.4 -4 41.8 0.7Q36.3 2 30.2 2.6Q22.6 2.6 15.3 0.4Q7.9 -1.8 5.4 -6.8Q3.7 -9.3 3.1 -11.3Q2.5 -13.3 2.2 -17Q2.3 -16.9 2.5 -16.9ZM116.9 -49.1 117.7 -49.1H120.9Q121.1 -49.1 121.6 -49.1Q122.1 -49.2 122.4 -49.2Q122 -47.2 120 -44Q119.3 -43.2 118.7 -42V-42.1Q116.6 -38.9 110.8 -28.9Q113.8 -22.5 116.2 -17.7Q118.5 -12.8 119.8 -10.1L124.8 0H96.6L93.8 -8.4Q92 -13.4 89.5 -21.6L88 -18.1V-0Q84 0.1 75.3 0.1Q66.6 0.1 61.7 0V-64.4H74.7L87.8 -64.4Q87.8 -59.4 87.9 -46.6Q88 -33.7 88 -28.5L89.5 -33.1Q91 -37.8 95 -49.1ZM155.7 -64.7 155.7 -53.5H130.5Q130.5 -57.4 130.4 -59.1L130.3 -64.6ZM129.9 -64.6 130.3 -65.1V-64.6ZM155.9 -13 155.9 -12.6 155.9 -6.5Q155.9 -4.8 155.8 -2.5Q155.6 -0.1 155.5 -0L154.8 0H139.8L138.1 0.2Q131.7 0.2 130.3 0V-0.2L130.3 -1V-2.9Q130.3 -11 130.5 -16.3L131 -47.9V-49.1L134.2 -49.1L134.9 -49.1H136L137.1 -49.1L137.6 -49.1H140.6L141.2 -49.1L155.2 -49Q155.3 -49 155.4 -49Q155.5 -49 155.5 -48.8L155.5 -44.9Q155.6 -41 155.7 -34.4Q155.8 -27.9 155.8 -25.2L155.8 -20.1V-17.9L155.9 -15.7V-14.4Q155.9 -14.4 155.9 -14.3ZM160.5 -49.1 171.1 -49.1H181.8Q182.6 -47.5 183.2 -46.4L184.8 -43.5Q189.1 -47.5 192.8 -49.2Q196.5 -50.8 200.8 -50.8Q205.2 -50.8 208.6 -49.2Q214.7 -46.4 217.6 -39.6Q220.5 -32.9 220.5 -25.2Q220.5 -24.2 220.4 -23.4Q219.7 -16.2 217.9 -11.5Q216.1 -6.8 211.5 -2.6V-2.7Q207.4 0.9 203.7 0.9Q202.6 1.4 201.5 1.4Q200.4 1.4 198.5 1.1Q196.5 0.8 195.9 0.5Q190.2 -0.7 186.7 -4.3L185.1 -4.3Q185.5 -2 185.5 -0.3L185.5 0.5V13L173 13H160.6L160.5 -18ZM194.9 -20.6 195.1 -23.2Q195 -23.3 195 -23.4Q195 -23.5 195.1 -23.6V-24.3Q195.1 -26.3 194.9 -27.6L194.7 -29.3Q194.6 -29.7 194.2 -31.8Q193.2 -37.1 190.1 -37.1Q185 -37.1 185 -23.7Q185 -16.4 187.2 -13Q188.3 -11.5 189.9 -11.1Q194.1 -11.5 194.9 -20.6ZM224.2 -49.1 234.8 -49.1H245.5Q246.3 -47.5 246.9 -46.4L248.4 -43.5Q252.8 -47.5 256.5 -49.2Q260.1 -50.8 264.5 -50.8Q268.8 -50.8 272.3 -49.2Q278.3 -46.4 281.3 -39.6Q284.2 -32.9 284.2 -25.2Q284.2 -24.2 284 -23.4Q283.4 -16.2 281.6 -11.5Q279.7 -6.8 275.1 -2.6V-2.7Q271 0.9 267.3 0.9Q266.3 1.4 265.2 1.4Q264.1 1.4 262.2 1.1Q260.2 0.8 259.6 0.5Q253.9 -0.7 250.4 -4.3L248.8 -4.3Q249.2 -2 249.2 -0.3L249.1 0.5V13L236.7 13H224.2L224.2 -18ZM258.5 -20.6 258.7 -23.2Q258.7 -23.3 258.7 -23.4Q258.7 -23.5 258.7 -23.6V-24.3Q258.7 -26.3 258.6 -27.6L258.3 -29.3Q258.2 -29.7 257.9 -31.8Q256.9 -37.1 253.7 -37.1Q248.6 -37.1 248.6 -23.7Q248.6 -16.4 250.9 -13Q252 -11.5 253.5 -11.1Q257.8 -11.5 258.5 -20.6ZM296.2 5.7Q300 4.4 300 -1.7Q300 -4 298.5 -9L297.8 -11Q293 -26.4 285.8 -49H298.3L310.7 -49.1L312.5 -38.4Q312.7 -36.7 313.2 -33.4Q313.6 -30.2 313.8 -28.5L317.8 -49.1H342V-49.1L342.8 -49.1L342.6 -48.2H342.6L331.7 -18.2Q330.1 -14 329.2 -11.1Q328.4 -8.3 327.4 -5.8Q326.4 -3.3 323.8 4Q321.2 11.4 318.9 15.5Q315.2 21.8 307.1 22.4L303.3 22.4L299.9 22.6Q299 22.6 298.3 22.4Q298.1 22.5 297.5 22.5L295 22.4L293.4 22.5Q293.2 22.5 292.4 22.4Q290.6 22.4 288.9 22.4L288.1 20.3Q288.1 20.1 288.1 19.7Q288.1 19.3 288.1 19.2V18.9L288.1 18.5V13.8Q288.1 8.9 288.1 6.6Q288.7 6.5 289.3 6.5Q290 6.5 290.4 6.6Q291 6.5 291.9 6.5H292.3Q292.6 6.3 293.8 6.2Q294.9 6 295.5 5.8Q296.1 5.7 296.2 5.7Z" fill="#14110F" />
-      </svg>
-      <p class="lenta">Ci metto un attimo: la rete è lenta.</p>
-      <p class="ferma">Non riesco a partire. Controlla la rete e ricarica la pagina.</p>
-    </div>
-  <script src="/skippy-web/fork-ui-ux/_expo/static/js/web/index-9f9f52363ccdc5b441f96dec06a1577e.js" defer></script>
-</body>
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skippy</title>
+    <!-- La prova è diventata la versione principale. -->
+    <meta http-equiv="refresh" content="0; url=/skippy-web/" />
+    <script>
+      location.replace('/skippy-web/');
+    </script>
+    <!-- Chi ha ancora la prova aperta cerca qui il nome del programma (app/src/aggiorna.web.ts): lo trova diverso, ricarica e arriva alla versione principale.
+         src="/js/web/index-spostata.js" -->
+  </head>
+  <body style="margin: 0; background: #e2672b">
+    <p style="padding: 24px; font: 20px system-ui, sans-serif"><a href="/skippy-web/" style="color: #14110f">Skippy è qui</a></p>
+  </body>
 </html>
